@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat to PDF Studio</title>
+  <link rel="stylesheet" href="print.css">
+  <style id="c2p-page-style"></style>
+</head>
+<body class="preset-modern">
+  <header class="studio-bar" aria-label="Export controls">
+    <div class="bar-row top-row">
+      <div class="brand">
+        <span class="badge" id="site-badge">Chat</span>
+        <input id="title-input" type="text" aria-label="Document title" placeholder="Conversation title">
+        <span class="stats" id="stats">Loading…</span>
+      </div>
+      <div class="actions">
+        <button id="btn-md" class="btn btn-sec" title="Export filtered chat as Markdown">Markdown</button>
+        <button id="btn-doc" class="btn btn-sec" title="Export filtered chat as Word document">Word</button>
+        <button id="btn-html" class="btn btn-sec" title="Export standalone HTML file">HTML</button>
+        <button id="btn-print" class="btn btn-pri" disabled>Save as PDF</button>
+      </div>
+    </div>
+
+    <div class="bar-row ctrl-row">
+      <label class="ctrl">
+        <span>Style</span>
+        <select id="sel-preset">
+          <option value="modern">Modern</option>
+          <option value="document">Document</option>
+          <option value="compact">Compact</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>Paper</span>
+        <select id="sel-paper">
+          <option value="auto">Default</option>
+          <option value="A4">A4</option>
+          <option value="letter">Letter</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>Margin</span>
+        <select id="sel-margin">
+          <option value="8mm">Narrow</option>
+          <option value="12mm" selected>Normal</option>
+          <option value="18mm">Wide</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>Font</span>
+        <select id="sel-font">
+          <option value="12">12px</option>
+          <option value="13">13px</option>
+          <option value="14" selected>14px</option>
+          <option value="15">15px</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>Messages</span>
+        <select id="sel-role">
+          <option value="all">All</option>
+          <option value="ai">Assistant only</option>
+          <option value="user">You only</option>
+        </select>
+      </label>
+      <div class="ctrl range-ctrl">
+        <span>Range</span>
+        <input id="range-from" type="number" min="1" value="1" aria-label="Start message">
+        <span>–</span>
+        <input id="range-to" type="number" min="1" value="1" aria-label="End message">
+      </div>
+      <div class="ctrl search-ctrl">
+        <input id="search-input" type="search" placeholder="Filter messages…" aria-label="Filter messages">
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="chk-toc"> Index</label>
+        <label><input type="checkbox" id="chk-thinking" checked> Thinking</label>
+        <label><input type="checkbox" id="chk-code" checked> Code</label>
+        <label><input type="checkbox" id="chk-images" checked> Images</label>
+        <label><input type="checkbox" id="chk-meta" checked> Header</label>
+        <label title="Automatically open Print dialog after rendering finishes"><input type="checkbox" id="chk-autoprint" checked> Auto-print</label>
+      </div>
+    </div>
+
+    <div class="bar-row parts-row" id="parts-row" hidden></div>
+
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </header>
+
+  <main id="doc-root">
+    <div id="doc-header">
+      <h1 id="title" class="doc-title"></h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <p class="warn" id="warn" hidden></p>
+    <p class="info-banner" id="large-tip" hidden></p>
+    <nav id="toc" class="toc" hidden></nav>
+    <div id="chat"></div>
+  </main>
+
+  <script src="lib/markdown.js"></script>
+  <script src="print.js"></script>
+</body>
+</html>
